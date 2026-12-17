@@ -7,7 +7,7 @@ const opts = {
         username: 'iaganbot',
         password: process.env.TWITCH_OAUTH_TOKEN
     },
-    channels: ['iagan3228', 'tekkenking64', 'yanva___', 'GAS_3T']
+    channels: ['iaganxd', 'tekkenking64', 'yanva___', 'GAS_3T', 'yanirin']
 };
 
 const client = new tmi.client(opts);

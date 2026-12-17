@@ -16,13 +16,13 @@ function initTerminal(deps, commandWrapper) {
 
         // Эмулируем контекст сообщения от стримера
         const fakeContext = {
-            username: 'iagan3228', // Твой ник для тестов !reload и прочего
+            username: 'iaganxd', // Твой ник для тестов !reload и прочего
             'message-type': 'chat',
             id: 'console-' + Date.now(),
             mod: true // Чтобы проходить проверки на модератора
         };
 
-        const target = '#iagan3228';
+        const target = '#iaganxd';
         const parts = msg.trim().split(/\s+/); 
         const commandName = parts[0].toLowerCase();
         const args = parts.slice(1);

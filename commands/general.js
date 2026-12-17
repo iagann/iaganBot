@@ -327,25 +327,25 @@ module.exports = {
     },
 
     // Жабы
-    '!жабы': frogsCommand,
-    '!билд': frogsCommand,
-    '!максролл': frogsCommand,
-    '!maxroll': frogsCommand,
-    '!build': frogsCommand,
-    '!frogs': frogsCommand,
-    '!anurok': frogsCommand,
+    // '!жабы': frogsCommand,
+    // '!билд': frogsCommand,
+    // '!максролл': frogsCommand,
+    // '!maxroll': frogsCommand,
+    // '!build': frogsCommand,
+    // '!frogs': frogsCommand,
+    // '!anurok': frogsCommand,
 
     // Монетка
     '!монетка': coinCommand,
     '!монета': coinCommand,
 
-    '!карты': { 
-        public: true,
-        execute: (deps, target, context) => {
-            const { client } = deps;
-            deps.say(target, context, `beatsaver.com/?order=Rating`);
-        }
-    },
+    // '!карты': { 
+    //     public: true,
+    //     execute: (deps, target, context) => {
+    //         const { client } = deps;
+    //         deps.say(target, context, `beatsaver.com/?order=Rating`);
+    //     }
+    // },
 
 
     '!команды': { 
@@ -399,84 +399,84 @@ module.exports = {
         }
     },
 
-    '!трек': {
-        execute: async (deps, target, context, args) => {
-            const allowedUsers = ["iagan3228", "iaganBot", "mordukk", "TekkenKing64", "Doggy_DOX", "whisper_me_ahri_rule_34", "roma_live1", "yanva___", "Flanex", "5O9Oti"];
-            const username = context['display-name'];
-            if (!username || !allowedUsers.includes(username)) {
-                deps.say(target, context, `Недоверие к пользователю ${username}`);
-                console.log(`[API] Отклонено: Недоверие к пользователю ${username}`);
-                return; 
-            }
+    // '!трек': {
+    //     execute: async (deps, target, context, args) => {
+    //         const allowedUsers = ["iaganxd", "iaganBot", "mordukk", "TekkenKing64", "Doggy_DOX", "whisper_me_ahri_rule_34", "roma_live1", "yanva___", "Flanex", "5O9Oti"];
+    //         const username = context['display-name'];
+    //         if (!username || !allowedUsers.includes(username)) {
+    //             deps.say(target, context, `Недоверие к пользователю ${username}`);
+    //             console.log(`[API] Отклонено: Недоверие к пользователю ${username}`);
+    //             return; 
+    //         }
 
-            if (!args || args.length === 0 || !args[0]) {
-                deps.say(target, context, `@${context.username} вставь ссылку на youtube: !трек ссылка`);
-                console.log(`[API] Отклонено: Пустой запрос от ${username}`);
-                return;
-            }
+    //         if (!args || args.length === 0 || !args[0]) {
+    //             deps.say(target, context, `@${context.username} вставь ссылку на youtube: !трек ссылка`);
+    //             console.log(`[API] Отклонено: Пустой запрос от ${username}`);
+    //             return;
+    //         }
 
-            const urlArg = args[0].trim(); // Убираем лишние пробелы для чистоты
+    //         const urlArg = args[0].trim(); // Убираем лишние пробелы для чистоты
             
-            // 2. Валидация URL (YouTube Regex)
-            if (!isValidYouTubeUrl(urlArg)) {
-                console.log(`[API] Отклонено: Некорректный URL от ${username}`);
-                return;
-            }
+    //         // 2. Валидация URL (YouTube Regex)
+    //         if (!isValidYouTubeUrl(urlArg)) {
+    //             console.log(`[API] Отклонено: Некорректный URL от ${username}`);
+    //             return;
+    //         }
 
-            // 3. Вызов API плеера
-            try {
-                const response = await fetch('http://localhost:3009/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        url: urlArg, 
-                        user: username 
-                    })
-                });
+    //         // 3. Вызов API плеера
+    //         try {
+    //             const response = await fetch('http://localhost:3009/', {
+    //                 method: 'POST',
+    //                 headers: { 'Content-Type': 'application/json' },
+    //                 body: JSON.stringify({ 
+    //                     url: urlArg, 
+    //                     user: username 
+    //                 })
+    //             });
 
-                if (response.ok) {
-                    console.log(`[API] Заказ принят: ${urlArg} от ${username}`);
-                    deps.say(target, context, `заказ принят, @${context.username}! UwU`);
-                }
-            } catch (error) {
-                console.error("[API] Ошибка связи с плеером:", error.message);
-            }
-        },
-    },
+    //             if (response.ok) {
+    //                 console.log(`[API] Заказ принят: ${urlArg} от ${username}`);
+    //                 deps.say(target, context, `заказ принят, @${context.username}! UwU`);
+    //             }
+    //         } catch (error) {
+    //             console.error("[API] Ошибка связи с плеером:", error.message);
+    //         }
+    //     },
+    // },
 
-    '!дед': {
-        public: true,
-        execute: async (deps, target, context) => {
-            const url = 'http://127.0.0.1:7474/DoAction';
-            const actionName = "ded";
-            // Формируем пакет данных для Streamer.bot
-            const payload = {
-                action: {
-                    name: actionName
-                },
-                args: {}
-            };
+    // '!дед': {
+    //     public: true,
+    //     execute: async (deps, target, context) => {
+    //         const url = 'http://127.0.0.1:7474/DoAction';
+    //         const actionName = "ded";
+    //         // Формируем пакет данных для Streamer.bot
+    //         const payload = {
+    //             action: {
+    //                 name: actionName
+    //             },
+    //             args: {}
+    //         };
 
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
+    //         try {
+    //             const response = await fetch(url, {
+    //                 method: 'POST',
+    //                 headers: {
+    //                     'Content-Type': 'application/json'
+    //                 },
+    //                 body: JSON.stringify(payload)
+    //             });
 
-                if (response.ok) {
-                    console.log(`[Success] Алерт "${actionName}" отправлен.`);
-                    deps.say(target, context, `${context.username}　заспавнил деда！　🏹`);
-                } else {
-                    console.error(`[Error] Streamer.bot ответил кодом: ${response.status}`);
-                }
-            } catch (error) {
-                console.error('[Critical] Не удалось связаться со Streamer.bot:', error.message);
-            }
-        },
-    },
+    //             if (response.ok) {
+    //                 console.log(`[Success] Алерт "${actionName}" отправлен.`);
+    //                 deps.say(target, context, `${context.username}　заспавнил деда！　🏹`);
+    //             } else {
+    //                 console.error(`[Error] Streamer.bot ответил кодом: ${response.status}`);
+    //             }
+    //         } catch (error) {
+    //             console.error('[Critical] Не удалось связаться со Streamer.bot:', error.message);
+    //         }
+    //     },
+    // },
 
     '!вайфу': {
         public: true,
@@ -572,12 +572,20 @@ module.exports = {
         }
     },
 
-    '!ауф': { 
+    // '!ауф': { 
+    //     public: true,
+    //     execute: (deps, target, context) => {
+    //         const message = `@${context.username}, ${getRand(aufs)}`;
+
+    //         deps.say(target, context, message);
+    //     }
+    // }
+
+    '!парень': {
         public: true,
         execute: (deps, target, context) => {
-            const message = `@${context.username}, ${getRand(aufs)}`;
-
-            deps.say(target, context, message);
+            if (target.toLowerCase() !== '#yanva___') return; // только на стриме yanva___
+            deps.say(target, context, 'да');
         }
     }
 }

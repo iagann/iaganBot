@@ -74,12 +74,34 @@ const deps = {
 
 initTerminal(deps, commandWrapper);
 
+// --- "её зовут Аня" на любое упоминание Яны в yanva___ ---
+const NAME_CHANNEL = '#yanva___';
+const NAME_COOLDOWN_MS = 30 * 1000; // не чаще раза в 30 сек на канал
+let nameLastReply = 0;
+
+// Яна, Яны, Яне, Яну, Яной, Яною + Янка, Яночка, Янчик (только целым словом)
+const NAME_REGEX = /(?<![а-яё])ян(?:а|ы|е|у|ой|ою|к[аиеуо]й?|очк[аиеуо]й?|чик)(?![а-яё])/iu;
+
+function checkName(target, context, msg) {
+    if (target.toLowerCase() !== NAME_CHANNEL) return;
+    if (msg.trim().startsWith('!')) return; // команды не трогаем
+    if (!NAME_REGEX.test(msg)) return;
+
+    const now = Date.now();
+    if (now - nameLastReply < NAME_COOLDOWN_MS) return;
+    nameLastReply = now;
+
+    deps.say(target, context, `@${context['display-name'] || context.username}, её зовут Аня`);
+}
+
 client.on('message', (target, context, msg, self) => {
     if (self) return;
 
+    checkName(target, context, msg);
+
     //chat.addMessage(target, context.username, msg);
 
-    const parts = msg.trim().split(/\s+/); 
+    const parts = msg.trim().split(/\s+/);
     const commandName = parts[0].toLowerCase();
     const args = parts.slice(1);
     const currentCommands = commands; // Твой объект со всеми командами
@@ -101,6 +123,72 @@ client.on('message', (target, context, msg, self) => {
     }
 });
 
+// --- Периодическое "ууффф" в yanva___ (только пока стрим онлайн) ---
+const UFF_CHANNEL = 'yanva___';
+const UFF_INTERVAL_MS = 30 * 60 * 1000; // полчаса
+let uffInterval = null;
+
+// Возвращает аптайм в минутах или null, если стрим оффлайн
+async function getUptimeMinutes(channel) {
+    const response = await fetch(`https://decapi.me/twitch/uptime/${channel}`);
+    const text = (await response.text()).toLowerCase();
+
+    // Онлайн: "2 hours, 15 minutes, 3 seconds". Оффлайн: "yanva___ is offline"
+    if (!/\d+\s*(day|hour|minute|second)/.test(text)) return null;
+
+    const num = (unit) => {
+        const m = text.match(new RegExp(`(\\d+)\\s*${unit}`));
+        return m ? parseInt(m[1], 10) : 0;
+    };
+    return num('day') * 1440 + num('hour') * 60 + num('minute');
+}
+
+async function sendUff() {
+    try {
+        const minutes = await getUptimeMinutes(UFF_CHANNEL);
+        if (minutes === null) return; // оффлайн — молчим
+
+        const dots = '.'.repeat(Math.floor(minutes / 30));
+        deps.say('#' + UFF_CHANNEL, null, 'ууффф' + dots);
+    } catch (err) {
+        console.error(`[Uff] Ошибка проверки стрима ${UFF_CHANNEL}: ${err.message}`);
+    }
+}
+
+function startUffTimer() {
+    if (uffInterval) return; // защита от повторного запуска
+    sendUff();
+    uffInterval = setInterval(sendUff, UFF_INTERVAL_MS);
+}
+
+// --- Периодическое "аф аф аф" в yanva___ и yanirin (только пока стрим онлайн) ---
+const AF_CHANNELS = ['yanva___', 'yanirin'];
+const AF_INTERVAL_MS = 30 * 60 * 1000; // полчаса, как у "ууффф"
+const AF_OFFSET_MS = AF_INTERVAL_MS / 2; // сдвиг на 15 минут, чтобы не совпадать с "ууффф"
+let afTimeout = null;
+let afInterval = null;
+
+async function sendAf() {
+    for (const channel of AF_CHANNELS) {
+        try {
+            const minutes = await getUptimeMinutes(channel);
+            if (minutes === null) continue; // оффлайн — молчим в этом канале
+
+            deps.say('#' + channel, null, 'аф аф аф');
+        } catch (err) {
+            console.error(`[Af] Ошибка проверки стрима ${channel}: ${err.message}`);
+        }
+    }
+}
+
+function startAfTimer() {
+    if (afTimeout || afInterval) return; // защита от повторного запуска
+    afTimeout = setTimeout(() => {
+        sendAf();
+        afInterval = setInterval(sendAf, AF_INTERVAL_MS);
+    }, AF_OFFSET_MS);
+}
+
 client.on('reconnect', () => {
     console.log('[Twitch] Попытка переподключения...');
 });
@@ -115,7 +203,9 @@ const CONNECT_INTERVAL = 5000;
             console.log('[Twitch] Попытка подключения...');
             await client.connect(); 
             console.log('[Twitch] Успешно подключено!');
-            connected = true; 
+            connected = true;
+            startUffTimer();
+            startAfTimer();
         } catch (err) {
             console.error(`[Ошибка] Не удалось зайти: ${err.message || err}`);
             console.log(`[Twitch] Следующая попытка через ${CONNECT_INTERVAL / 1000} сек...`);

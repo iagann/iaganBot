@@ -28,7 +28,7 @@ function commandWrapper(deps, action, context, commandName) {
     }
 
     // Если это не стример, вешаем кулдауны
-    if (context.username.toLowerCase() !== 'iagan3228') {
+    if (context.username.toLowerCase() !== 'iaganxd') {
         
         // Глобальный кулдаун вешаем в любом случае
         cooldowns.add(user);
