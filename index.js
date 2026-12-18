@@ -4,6 +4,7 @@ let { loadCommands } = require('./commands'); // Импорт загрузчик
 let { commandWrapper } = require('./wrappers');
 let config = require('./config');
 let { initTerminal } = require('./terminal');
+const { initSendWatch } = require('./debug/sendWatch');
 //let chat = require('./commands/chat');
 const repoLogOverlay = require('./repoOverlays/repoLog');
 const repoСooldownOverlay = require('./repoOverlays/cooldownOverlay');
@@ -39,7 +40,7 @@ const deps = {
         if (config.replyEnabled === false)
             return;
 
-        const myChannel = '#iagan3228';
+        const myChannel = '#iaganxd';
         const myName = myChannel.replace('#', '');
         const isMyChannel = target.toLowerCase() === myChannel;
         const isSentByMe = context && context.username.toLowerCase() === myName;
@@ -73,6 +74,7 @@ const deps = {
 };
 
 initTerminal(deps, commandWrapper);
+initSendWatch(deps);
 
 // --- "её зовут Аня" на любое упоминание Яны в yanva___ ---
 const NAME_CHANNEL = '#yanva___';
@@ -108,9 +110,9 @@ client.on('message', (target, context, msg, self) => {
 
     if (currentCommands[commandName]) {
         const cmd = currentCommands[commandName];
-        const isMyChannel = target.toLowerCase() === '#iagan3228';
+        const isMyChannel = target.toLowerCase() === '#iaganxd';
 
-        if (context.username != "iagan3228" && cmd.admin === true) {
+        if (context.username != "iaganxd" && cmd.admin === true) {
             console.log(`[Shield] Отказано в доступе к ${commandName} для ${context.username}`);
             return;
         }
